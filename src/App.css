@@ -1,9 +1,11 @@
 .app {
   display: flex;
-  height: 100vh;
+  min-height: 100vh; /* بدل height:100vh */
   background-color: #020230;
   color: white;
 }
+
+/* MAIN */
 .main {
   flex: 3;
   background-image: url("./assets/bg.jpg");
@@ -12,11 +14,14 @@
   background-repeat: no-repeat;
   display: flex;
   flex-direction: column;
+  min-width: 0; /* مهم ضد overflow */
 }
+
 .top {
   height: 50%;
   position: relative;
 }
+
 .timer {
   width: 70px;
   height: 70px;
@@ -25,30 +30,40 @@
   display: flex;
   align-items: center;
   justify-content: center;
+
   position: absolute;
   bottom: 10px;
-  left: 100px;
+
+  /* بدل left:100px (ثابت) نخليها responsive */
+  left: 50%;
+  transform: translateX(-50%);
 }
+
 .bottom {
   height: 50%;
 }
+
 .trivia {
   height: 100%;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: space-around;
+  padding: 10px;
 }
+
 .question {
-  width: 80%;
+  width: min(800px, 90%);
   background: linear-gradient(#100241, black);
   text-align: center;
   padding: 20px;
   border-radius: 10px;
   border: 2px solid white;
   font-size: 20px;
+  word-break: break-word;
 }
 
+/* ANSWERS */
 .answers {
   width: 100%;
   display: flex;
@@ -73,6 +88,7 @@
 .answer.active {
   background: mediumblue;
 }
+
 .answer.correct {
   animation: correct 3s ease forwards;
 }
@@ -114,33 +130,94 @@
     background: crimson;
   }
 }
+
+/* PYRAMID */
 .pyramid {
   flex: 1;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
+  padding: 10px;
 }
-.moneylist {
+
+/* ✅ تصحيح أسماء الكلاسات لتطابق JSX */
+.moneyList {
   width: 80%;
   list-style: none;
   padding: 20px;
   margin: 10px;
+  max-height: 90vh;
+  overflow: auto;
 }
-.moneylistitem {
+
+.moneyListItem {
   display: flex;
-  justify-content: center;
-  padding: 2px;
+  justify-content: space-between;
+  padding: 6px 10px;
   border-radius: 5px;
 }
-.moneylistitem.active {
+
+.moneyListItem.active {
   background-color: teal;
 }
-.moneylistitemnumber {
+
+.moneyListItemNumber {
   font-size: 18px;
   font-weight: 100;
 }
-.moneylistitemnumberamount {
-  font-size: 25px;
+
+.moneyListItemAmount {
+  font-size: 18px;
   font-weight: 300;
+}
+
+/* =========================
+   RESPONSIVE BREAKPOINTS
+   ========================= */
+
+/* Tablets and below */
+@media (max-width: 900px) {
+  .app {
+    flex-direction: column; /* pyramid تحت */
+  }
+
+  .pyramid {
+    order: 2;
+    width: 100%;
+  }
+
+  .main {
+    order: 1;
+  }
+
+  .moneyList {
+    width: 95%;
+    max-height: 260px; /* ما تاخذش الشاشة الكل */
+    padding: 10px;
+  }
+}
+
+/* Phones */
+@media (max-width: 600px) {
+  .question {
+    font-size: 18px;
+    padding: 14px;
+  }
+
+  .answer {
+    width: 90%; /* عمود واحد */
+    font-size: 16px;
+    margin: 0 0 12px 0;
+  }
+
+  .timer {
+    width: 60px;
+    height: 60px;
+  }
+
+  .moneyListItemNumber,
+  .moneyListItemAmount {
+    font-size: 16px;
+  }
 }
